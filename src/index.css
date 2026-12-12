@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+/* Typefaces are embedded in this file (see src/fonts.css), so they arrive with the page. */
+@import "./fonts.css";
+
+@theme {
+  --color-ink: #15192e;
+  --color-night: #0d132b;
+  --color-night-soft: #171f3a;
+  --color-cream: #f5f2eb;
+  --color-cream-deep: #eae5dc;
+  --color-coral: #ff7254;
+  --color-lilac: #dedbfb;
+  --color-muted: #666878;
+  --font-display: "Space Grotesk", "Arial", sans-serif;
+  --font-sans: "DM Sans", "Arial", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+/*
+ * Element defaults live in the base layer so that Tailwind utilities
+ * (font sizes, outline, colours on a component) always take precedence.
+ */
+@layer base {
+  :root {
+    background: #0d132b;
+    color: #15192e;
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    caret-color: #ff7254;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    /* A neutral thumb: legible over the cream sections and the midnight ones alike. */
+    scrollbar-color: rgba(158, 152, 142, 0.85) transparent;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: #ff7254;
+    color: #0d132b;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ff7254;
+    outline-offset: 4px;
+  }
+
+  [data-nav="coral"] :focus-visible {
+    outline-color: #15192e;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.safe-footer {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.project-media:focus-visible {
+  outline-color: #6252d8;
+}
+
+@media print {
+  header, [role="dialog"], [aria-label="Ask Milo, portfolio guide"] {
+    display: none !important;
+  }
+
+  .cv-section {
+    content-visibility: visible;
+  }
+}
+
+label:has(input[type="radio"]:focus-visible) {
+  outline: 2px solid #6252d8;
+  outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  input, textarea, select {
+    font-size: 16px;
+  }
+}
+
+/* ------------------------------------------------------------ scrollbars */
+
+/* The page bar: a slim pill that floats clear of the edge and warms on hover. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(158, 152, 142, 0.85);
+  background-clip: padding-box;
+  border: 4px solid transparent;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff7254;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Scroll areas inside panels: thinner, stable gutter so content never jumps
+   when a list grows past the edge (Milo's conversation, calendars, menus). */
+.fancy-scroll {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  scrollbar-color: rgba(21, 25, 46, 0.32) transparent;
+}
+
+.fancy-scroll::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+.fancy-scroll::-webkit-scrollbar-thumb {
+  background: rgba(21, 25, 46, 0.32);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+}
+
+.fancy-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(21, 25, 46, 0.6);
+  background-clip: padding-box;
+}
+
+.fancy-scroll--dark {
+  scrollbar-color: rgba(245, 242, 235, 0.3) transparent;
+}
+
+.fancy-scroll--dark::-webkit-scrollbar-thumb {
+  background: rgba(245, 242, 235, 0.3);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+}
+
+.fancy-scroll--dark::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 114, 84, 0.9);
+  background-clip: padding-box;
+}
+
+/* Skip off-screen layout and paint until a section nears the viewport. */
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+.hero-vignette {
+  background:
+    linear-gradient(90deg, rgba(10, 16, 37, 0.94) 0%, rgba(10, 16, 37, 0.8) 28%, rgba(10, 16, 37, 0.25) 65%, rgba(10, 16, 37, 0.08) 100%),
+    linear-gradient(0deg, rgba(10, 16, 37, 0.56) 0%, transparent 38%);
+}
+
+.scene-floor {
+  background-image: radial-gradient(rgba(21, 25, 46, 0.17) 0.75px, transparent 0.75px);
+  background-size: 19px 19px;
+  -webkit-mask-image: linear-gradient(to top, black, transparent 80%);
+  mask-image: linear-gradient(to top, black, transparent 80%);
+}
+
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition:
+    background-size 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease;
+}
+
+.link-line:hover,
+.group:hover .link-line,
+.link-line.is-active {
+  background-size: 100% 1px;
+}
+
+/* Milo, the guide: a slow blink, a small bob while thinking, dots while typing */
+.milo-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: milo-blink 4.8s infinite;
+}
+
+.milo-thinking {
+  transform-origin: 50% 100%;
+  animation: milo-bob 0.9s ease-in-out infinite;
+}
+
+.milo-dot {
+  animation: milo-dot 1s ease-in-out infinite;
+}
+
+@keyframes milo-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96.5% {
+    transform: scaleY(0.14);
+  }
+}
+
+@keyframes milo-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes milo-dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-vignette {
+    background:
+      linear-gradient(0deg, #0d132b 3%, rgba(13, 19, 43, 0.95) 27%, rgba(13, 19, 43, 0.3) 67%, rgba(13, 19, 43, 0.1) 100%),
+      linear-gradient(90deg, rgba(13, 19, 43, 0.35), transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hero name: a small lift and warm tint on hover, clipped safely by its reveal mask. */
+.name-lift {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), color 500ms ease;
+}
+.name-lift:hover,
+.name-lift:focus-visible {
+  transform: translateX(6px);
+  color: #ff7254;
+}
+@media (prefers-reduced-motion: reduce) {
+  .name-lift:hover { transform: none; }
+}
